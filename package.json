@@ -1,0 +1,27 @@
+{
+  "name": "expo-audio-playlist-airplay-repro",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "expo": "~58.1.5",
+    "expo-asset": "~58.0.21",
+    "expo-audio": "~58.0.12",
+    "expo-status-bar": "~58.0.6",
+    "react": "19.3.0",
+    "react-native": "0.88.2"
+  },
+  "scripts": {
+    "start": "expo start",
+    "ios": "expo run:ios --device --configuration Release"
+  },
+  "private": true,
+  "expo": {
+    "autolinking": {
+      "ios": {
+        "buildFromSource": [
+          "expo-audio"
+        ]
+      }
+    }
+  }
+}

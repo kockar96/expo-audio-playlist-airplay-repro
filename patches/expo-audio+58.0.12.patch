@@ -1,0 +1,12 @@
+diff --git a/node_modules/expo-audio/ios/AudioModule.swift b/node_modules/expo-audio/ios/AudioModule.swift
+index 6d26c72..a25deb6 100644
+--- a/node_modules/expo-audio/ios/AudioModule.swift
++++ b/node_modules/expo-audio/ios/AudioModule.swift
+@@ -311,6 +311,7 @@ public class AudioModule: Module {
+         // Keep one slot per source, nil where an item can't be created, so playerItems stays aligned with sources.
+         let items = sources.map { AudioUtils.createAVPlayerItem(from: $0) }
+         let avQueuePlayer = AVQueuePlayer(items: items.compactMap { $0 })
++        avQueuePlayer.allowsExternalPlayback = false
+         let playlist = AudioPlaylist(avQueuePlayer, sources: sources, items: items, interval: updateInterval, loopMode: loopMode)
+         playlist.owningRegistry = self.registry
+         self.registry.add(playlist)
